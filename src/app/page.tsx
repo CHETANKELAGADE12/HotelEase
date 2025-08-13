@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Card,
   CardContent,
@@ -5,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { BarChart, LineChart, Users, Bed, TrendingUp, DollarSign } from 'lucide-react';
+import { Users, Bed, TrendingUp, DollarSign } from 'lucide-react';
 import {
   ChartContainer,
   ChartTooltip,
