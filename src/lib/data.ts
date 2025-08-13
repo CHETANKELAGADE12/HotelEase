@@ -2,14 +2,14 @@ import type { Room, Reservation, RoomStatus } from './types';
 import { addDays, format, startOfWeek } from 'date-fns';
 
 export const rooms: Room[] = [
-  { id: '101', roomNumber: '101', type: 'Single', status: 'Available', rate: 120, amenities: ['Wifi', 'TV'] },
-  { id: '102', roomNumber: '102', type: 'Single', status: 'Occupied', rate: 120, amenities: ['Wifi', 'TV'] },
-  { id: '103', roomNumber: '103', type: 'Double', status: 'Cleaning', rate: 150, amenities: ['Wifi', 'TV', 'Mini-bar'] },
-  { id: '104', roomNumber: '104', type: 'Double', status: 'Available', rate: 150, amenities: ['Wifi', 'TV', 'Mini-bar'] },
-  { id: '201', roomNumber: '201', type: 'Suite', status: 'Maintenance', rate: 250, amenities: ['Wifi', 'TV', 'Jacuzzi'] },
-  { id: '202', roomNumber: '202', type: 'Suite', status: 'Occupied', rate: 250, amenities: ['Wifi', 'TV', 'Jacuzzi'] },
-  { id: '203', roomNumber: '203', type: 'Deluxe', status: 'Available', rate: 180, amenities: ['Wifi', 'TV', 'Balcony'] },
-  { id: '204', roomNumber: '204', type: 'Deluxe', status: 'Cleaning', rate: 180, amenities: ['Wifi', 'TV', 'Balcony'] },
+  { id: '101', roomNumber: '101', type: 'Single', status: 'Available', rate: 9600, amenities: ['Wifi', 'TV'] },
+  { id: '102', roomNumber: '102', type: 'Single', status: 'Occupied', rate: 9600, amenities: ['Wifi', 'TV'] },
+  { id: '103', roomNumber: '103', type: 'Double', status: 'Cleaning', rate: 12000, amenities: ['Wifi', 'TV', 'Mini-bar'] },
+  { id: '104', roomNumber: '104', type: 'Double', status: 'Available', rate: 12000, amenities: ['Wifi', 'TV', 'Mini-bar'] },
+  { id: '201', roomNumber: '201', type: 'Suite', status: 'Maintenance', rate: 20000, amenities: ['Wifi', 'TV', 'Jacuzzi'] },
+  { id: '202', roomNumber: '202', type: 'Suite', status: 'Occupied', rate: 20000, amenities: ['Wifi', 'TV', 'Jacuzzi'] },
+  { id: '203', roomNumber: '203', type: 'Deluxe', status: 'Available', rate: 14400, amenities: ['Wifi', 'TV', 'Balcony'] },
+  { id: '204', roomNumber: '204', type: 'Deluxe', status: 'Cleaning', rate: 14400, amenities: ['Wifi', 'TV', 'Balcony'] },
 ];
 
 export const reservations: Reservation[] = [

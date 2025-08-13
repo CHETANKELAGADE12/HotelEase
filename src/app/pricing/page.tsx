@@ -45,9 +45,9 @@ export default function PricingPage() {
     defaultValues: {
       currentDate: new Date(),
       roomType: 'Single',
-      currentPrice: 120,
+      currentPrice: 9600,
       occupancyRate: 0.82,
-      historicalData: 'Last year on this date, for a Single room, occupancy was 75% at a price of $110. A week-long conference was in town.',
+      historicalData: 'Last year on this date, for a Single room, occupancy was 75% at a price of ₹8800. A week-long conference was in town.',
       localEvents: 'City Marathon this weekend.',
     },
   });
@@ -157,9 +157,9 @@ export default function PricingPage() {
                   name="currentPrice"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Current Price ($)</FormLabel>
+                      <FormLabel>Current Price (₹)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="150" {...field} />
+                        <Input type="number" placeholder="10000" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -247,7 +247,7 @@ export default function PricingPage() {
                <div className="space-y-4">
                 <div>
                   <p className="text-sm text-muted-foreground">Suggested Price</p>
-                  <p className="text-4xl font-bold text-primary">${result.suggestedPrice.toFixed(2)}</p>
+                  <p className="text-4xl font-bold text-primary">₹{result.suggestedPrice.toFixed(2)}</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium">Reasoning</p>

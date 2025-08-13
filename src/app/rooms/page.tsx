@@ -81,7 +81,7 @@ export default function RoomsPage() {
                       </SelectContent>
                     </Select>
                   </TableCell>
-                  <TableCell>${room.rate.toFixed(2)}</TableCell>
+                  <TableCell>₹{room.rate.toFixed(2)}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       {room.amenities.map((amenity) => (

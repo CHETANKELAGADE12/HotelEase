@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Users, Bed, TrendingUp, DollarSign } from 'lucide-react';
+import { Users, Bed, TrendingUp, IndianRupee } from 'lucide-react';
 import {
   ChartContainer,
   ChartTooltip,
@@ -27,12 +27,12 @@ import type { ChartConfig } from '@/components/ui/chart';
 import PageHeader from '@/components/page-header';
 
 const revenueData = [
-  { month: 'January', revenue: 4500 },
-  { month: 'February', revenue: 4200 },
-  { month: 'March', revenue: 5800 },
-  { month: 'April', revenue: 5500 },
-  { month: 'May', revenue: 6200 },
-  { month: 'June', revenue: 7800 },
+  { month: 'January', revenue: 360000 },
+  { month: 'February', revenue: 336000 },
+  { month: 'March', revenue: 464000 },
+  { month: 'April', revenue: 440000 },
+  { month: 'May', revenue: 496000 },
+  { month: 'June', revenue: 624000 },
 ];
 
 const occupancyData = [
@@ -65,10 +65,10 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <IndianRupee className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$34,250.75</div>
+            <div className="text-2xl font-bold">₹2,850,000</div>
             <p className="text-xs text-muted-foreground">+12.5% from last month</p>
           </CardContent>
         </Card>
@@ -124,7 +124,7 @@ export default function DashboardPage() {
                   tickLine={false}
                   axisLine={false}
                   tickMargin={8}
-                  tickFormatter={(value) => `$${value / 1000}K`}
+                  tickFormatter={(value) => `₹${Number(value) / 1000}K`}
                 />
                 <ChartTooltip
                   cursor={false}
