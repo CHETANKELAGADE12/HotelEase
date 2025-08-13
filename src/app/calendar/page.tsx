@@ -1,10 +1,12 @@
+"use client";
+
 import PageHeader from '@/components/page-header';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { getCalendarData } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 import { cn } from '@/lib/utils';
 import type { RoomStatus } from '@/lib/types';
-import { Badge } from '@/components/ui/badge';
+import { addDays, format, startOfWeek, isWithinInterval } from 'date-fns';
 
 const statusColors: Record<RoomStatus, string> = {
   Available: 'bg-green-100 text-green-800 border-green-200',
@@ -14,7 +16,42 @@ const statusColors: Record<RoomStatus, string> = {
 };
 
 export default function CalendarPage() {
-  const { header, body } = getCalendarData();
+  const { rooms, reservations } = useData();
+  const today = new Date();
+  const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
+  const dates = Array.from({ length: 7 }).map((_, i) => addDays(startOfThisWeek, i));
+
+  const header = dates.map(date => ({
+    day: format(date, 'EEE'),
+    date: format(date, 'd'),
+  }));
+
+  const body = rooms.map(room => {
+    const weekStatus = dates.map(date => {
+      const reservation = reservations.find(res => 
+        res.roomNumber === room.roomNumber &&
+        (res.status === 'Confirmed' || res.status === 'Checked-in') &&
+        isWithinInterval(date, { start: res.checkIn, end: res.checkOut })
+      );
+
+      let status: RoomStatus = room.status;
+      if (reservation) {
+        status = 'Occupied';
+      } else if (room.status !== 'Available') {
+        status = room.status;
+      } else {
+        status = 'Available';
+      }
+      
+      return { date, status };
+    });
+
+    return {
+      roomNumber: room.roomNumber,
+      roomType: room.type,
+      weekStatus,
+    };
+  });
 
   return (
     <div className="flex flex-col gap-6">

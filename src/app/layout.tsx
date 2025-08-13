@@ -3,6 +3,7 @@ import './globals.css';
 import { AppLayout } from '@/components/app-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/hooks/use-auth';
+import { DataProvider } from '@/hooks/use-data';
 
 export const metadata: Metadata = {
   title: 'HotelEase',
@@ -26,8 +27,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthProvider>
-          <AppLayout>{children}</AppLayout>
-          <Toaster />
+          <DataProvider>
+            <AppLayout>{children}</AppLayout>
+            <Toaster />
+          </DataProvider>
         </AuthProvider>
       </body>
     </html>
